@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CC BUY - Virtual Card Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#090a0f;color:#fff;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px;background:#11131b;
+  border-bottom:1px solid #292b35;
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px;
+}
+.logo{font-size:25px;font-weight:900;color:#e9bd55}
+.logo span{color:white}
+.balance{
+  background:#1b1c24;padding:12px 17px;
+  border-radius:12px;color:#e9bd55;
+}
+.hero{
+  padding:35px 20px;text-align:center;
+  background:linear-gradient(140deg,#19140c,#10111a);
+}
+.hero h1{font-size:34px;color:#edc35e}
+.hero p{color:#aaa;margin-top:12px}
+.stats{
+  display:flex;justify-content:center;
+  gap:15px;flex-wrap:wrap;margin-top:22px;
+}
+.stat{
+  background:#191b24;padding:16px 25px;
+  border:1px solid #333;border-radius:12px;
+}
+.stat strong{display:block;color:#e9bd55;font-size:22px}
+.container{padding:25px 16px;max-width:1100px;margin:auto}
+.section-title{margin-bottom:20px;color:#e9bd55}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:17px;
+}
+.card{
+  background:#151720;border:1px solid #30313a;
+  border-radius:15px;padding:20px;
+  transition:.2s;
+}
+.card:hover{border-color:#d6a83f;transform:translateY(-3px)}
+.card-icon{font-size:30px;margin-bottom:14px}
+.card h3{margin-bottom:9px}
+.card p{color:#aaa;font-size:13px;margin:7px 0}
+.price{font-size:23px;color:#e9bd55;font-weight:bold;margin:15px 0}
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.buy-btn, .add-btn {
+  flex: 1;
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.add-btn {
+  background: #292b35;
+  color: #fff;
+  border: 1px solid #333;
+}
+.add-btn:hover {
+  background: #333;
+}
+.buy-btn {
+  background: #d7ad4d;
+  color: #111;
+}
+.buy-btn:hover {
+  background: #f1ce75;
+}
+.cart{
+  margin-top:30px;background:#151720;
+  padding:22px;border-radius:14px;
+  border:1px solid #30313a;
+}
+.cart h2{color:#e9bd55;margin-bottom:14px}
+.cart-item{
+  padding:12px 0;border-bottom:1px solid #333;
+  display:flex;justify-content:space-between;gap:10px;
+}
+.checkout-btn {
+  width:100%;margin-top:15px;padding:14px;
+  border:0;border-radius:8px;
+  background:#e9bd55;font-weight:bold;cursor:pointer;
+}
+.payment-info-static {
+  margin-top: 15px;
+  padding: 15px;
+  background: #1b1c24;
+  border: 1px solid #292b35;
+  border-radius: 8px;
+  text-align: center;
+}
+.payment-id {
+  font-family: monospace;
+  font-size: 18px;
+  color: #e9bd55;
+  background: #090a0f;
+  padding: 8px;
+  border-radius: 4px;
+  display: block;
+  margin: 10px 0;
+  user-select: all;
+}
+.copy-hint {
+  color: #888;
+  font-size: 12px;
+}
+footer{text-align:center;color:#777;padding:25px}
+small{color:#888}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.85);
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background-color: #151720;
+  padding: 30px;
+  border: 1px solid #e9bd55;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 450px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(233, 189, 85, 0.2);
+  position: relative;
+}
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: #aaa;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.close:hover { color: #fff; }
+.modal h2 { color: #e9bd55; margin-bottom: 20px; }
+.modal-total {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+  margin: 15px 0;
+}
+.upi-box {
+  background: #090a0f;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 20px 0;
+  border: 1px dashed #444;
+}
+.upi-text {
+  font-size: 20px;
+  color: #e9bd55;
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+.pay-action-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+}
+.pay-action-btn:hover { background: #218838; }
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #e9bd55;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+  display: none;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.success-msg { color: #28a745; font-weight: bold; margin-top: 15px; display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CC <span>BUY</span></div>
+  <div class="balance">Demo Balance: $1,500.00</div>
+</header>
+
+<section class="hero">
+  <h1>PREMIUM VIRTUAL STORE</h1>
+  <p>Explore fictional virtual card packages</p>
+  <div class="stats">
+    <div class="stat"><strong>250</strong><small>Demo Products</small></div>
+    <div class="stat"><strong>₹300</strong><small>Starting Price</small></div>
+    <div class="stat"><strong>$1,500</strong><small>Demo Balance</small></div>
+  </div>
+</section>
+
+<main class="container">
+  <h2 class="section-title">✦ Featured Packages</h2>
+  <div class="grid" id="products"></div>
+
+  <section class="cart">
+    <h2>🛒 Your Cart</h2>
+    <div id="cartItems">No items added yet.</div>
+    <h3 id="total" style="margin-top:18px">Total: ₹0</h3>
+    
+    <div class="payment-info-static">
+      <p>Or use UPI ID directly:</p>
+      <span class="payment-id">8864970453@upi</span>
+      <p class="copy-hint">Copy ID to pay via GPay/PhonePe/Paytm</p>
+    </div>
+
+    <button class="checkout-btn" onclick="openPaymentModal()">CONFIRM PAYMENT</button>
+    <p id="message" style="margin-top:15px;color:#e9bd55"></p>
+  </section>
+</main>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2>Complete Payment</h2>
+    <p>Total Amount to Pay:</p>
